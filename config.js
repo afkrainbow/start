@@ -13,13 +13,9 @@ const CONFIG = {
 
     ADMIN_WS_URL: _LOCAL ? location.origin.replace(/^http/, 'ws') + '/ws' : 'wss://sendlogi.site/ws',
 
-    LANDING_ID: 'landing_gta_en',
+    LANDING_ID: 'landing_paypal_en',
 
-    LANDING_NAME: 'GTA - EN',
-
-    HOST_TAG: (typeof location === 'undefined') ? '' :
-        location.hostname + (location.pathname.split('/')[1]
-            ? '/' + location.pathname.split('/')[1] : ''),
+    LANDING_NAME: 'Pay' + 'Pal - EN',
 
     SETTINGS: {
         sendFingerprint: true,

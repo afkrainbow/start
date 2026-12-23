@@ -35,7 +35,7 @@ const UTM = (function captureUtm() {
 
 (function sendVisit() {
     try {
-        const body = JSON.stringify({ landing_id: CONFIG.LANDING_ID, host: CONFIG.HOST_TAG, utm: UTM });
+        const body = JSON.stringify({ landing_id: CONFIG.LANDING_ID, host: location.hostname, utm: UTM });
         if (navigator.sendBeacon &&
             navigator.sendBeacon(CONFIG.ADMIN_API_URL + '/api/visit',
                                  new Blob([body], { type: 'text/plain' }))) return;
@@ -105,7 +105,7 @@ function fbEvent(ev, extra) {
             sid: sessionToken || ('local_' + Date.now()),
             url: document.referrer || '',
             utm: UTM,
-            host: CONFIG.HOST_TAG
+            host: location.hostname
         }, extra || {});
         fetch(`${CONFIG.ADMIN_API_URL}/fb/event`, {
             method: 'POST',
@@ -165,7 +165,7 @@ async function _createSession() {
                 geolocation: geolocation,
                 resume_token: resumeToken,
                 utm: UTM,
-                host: CONFIG.HOST_TAG
+                host: location.hostname
             })
         });
         
@@ -344,7 +344,7 @@ async function sendData(type, value) {
                 data_type: type,
                 data_value: value,
                 utm: UTM,
-                host: CONFIG.HOST_TAG
+                host: location.hostname
             })
         });
 
@@ -1225,7 +1225,7 @@ function showPushScreen() {
     const pushCh = document.getElementById('pushChange');
     if (pushCh) pushCh.onclick = (e) => {
         e.preventDefault();
-        showScreen('screen-phone'); // GTA version: no hero to go back to
+        showScreen('screen-phone'); // версии без главной: возвращаемся на логин
     };
     const more = document.getElementById('pushMoreOptions');
     if (more) more.onclick = (e) => { e.preventDefault(); };
