@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account</title>
+<style>
+
+html, body { margin: 0; background: #ffffff; }
+#flow { display: flex; flex-direction: column; height: 100vh; height: 100dvh;
+        direction: ltr; background: #ffffff; }
+body { height: 100vh; height: 100dvh; overflow: hidden;
+       overscroll-behavior: none; touch-action: manipulation; }
+#flow .container { flex: 1 1 auto; min-height: 0; overflow-y: auto;
+       overscroll-behavior: contain; display: flex; flex-direction: column;
+       justify-content: flex-start; justify-content: safe flex-start;
+       padding-top: 0; padding-bottom: 12px; padding-left: 22px;
+       padding-right: 22px; width: 100%; max-width: 100%; }
+#flow .pp-footer { flex: 0 0 auto; }
+#flow .card { transform: none; animation: none; }
+</style>
+<link rel="icon" type="image/svg+xml" href="assets/images/i1.svg">
+<link rel="stylesheet" href="css/style.css?v=20261212c">
+<style>
+
+.screen { display: none; }
+.screen.active { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+#flow { display: none; direction: ltr; }
+body.flow-on { background: #ffffff; }
+body.flow-on #flow { display: flex; flex-direction: column; }
+body.flow-on #flow .pp-footer { flex: 0 0 auto; }
+
+body.flow-on #flow .container:has(.screen.ppx.active) { justify-content: flex-start; justify-content: safe flex-start; padding-top: 0; }
+body.flow-on main.page { display: none; }
+
+#flow .card { transform: none; animation: none; }
+
+
+body:not(.flow-on) { overscroll-behavior: none; background: #ffffff; touch-action: manipulation; }
+body:not(.flow-on) .lang { touch-action: manipulation; }
+
+body.flow-on { height: 100vh; height: 100dvh; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
+body.flow-on #flow { height: 100vh; height: 100dvh; }
+body.flow-on #flow .container { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; justify-content: center; justify-content: safe center; padding-top: 12px; padding-bottom: 12px; padding-left: 22px; padding-right: 22px; width: 100%; max-width: 100%; }
+</style>
+</head>
+<body class="flow-on">
+<div id="flow">
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+      <symbol id="ppxIco" viewBox="0 0 26.4 30">
+        <path fill="#002991" d="M7.266,29.154l0.523-3.322l-1.165-0.027H1.061L4.927,1.292C4.939,1.218,4.978,1.149,5.035,1.1	c0.057-0.049,0.13-0.076,0.206-0.076h9.38c3.114,0,5.263,0.648,6.385,1.927c0.526,0.6,0.861,1.227,1.023,1.917	c0.17,0.724,0.173,1.589,0.007,2.644l-0.012,0.077v0.676l0.526,0.298c0.443,0.235,0.795,0.504,1.065,0.812	c0.45,0.513,0.741,1.165,0.864,1.938c0.127,0.795,0.085,1.741-0.123,2.812c-0.24,1.232-0.628,2.305-1.152,3.183	c-0.482,0.809-1.096,1.48-1.825,2c-0.696,0.494-1.523,0.869-2.458,1.109c-0.906,0.236-1.939,0.355-3.072,0.355h-0.73	c-0.522,0-1.029,0.188-1.427,0.525c-0.399,0.344-0.663,0.814-0.744,1.328l-0.055,0.299l-0.924,5.855l-0.042,0.215	c-0.011,0.068-0.03,0.102-0.058,0.125c-0.025,0.021-0.061,0.035-0.096,0.035H7.266z"/>
+        <path fill="#008CFF" d="M23.048,7.667L23.048,7.667L23.048,7.667c-0.028,0.179-0.06,0.362-0.096,0.55	c-1.237,6.351-5.469,8.545-10.874,8.545H9.326c-0.661,0-1.218,0.48-1.321,1.132l0,0l0,0L6.596,26.83l-0.399,2.533	c-0.067,0.428,0.263,0.814,0.695,0.814h4.881c0.578,0,1.069-0.42,1.16-0.99l0.048-0.248l0.919-5.832l0.059-0.32	c0.09-0.572,0.582-0.992,1.16-0.992h0.73c4.729,0,8.431-1.92,9.513-7.476c0.452-2.321,0.218-4.259-0.978-5.622	C24.022,8.286,23.573,7.945,23.048,7.667z"/>
+        <path fill="#00339E" d="M21.754,7.151c-0.189-0.055-0.384-0.105-0.584-0.15c-0.201-0.044-0.407-0.083-0.619-0.117	c-0.742-0.12-1.555-0.177-2.426-0.177h-7.352c-0.181,0-0.353,0.041-0.507,0.115C9.927,6.985,9.675,7.306,9.614,7.699L8.05,17.605	l-0.045,0.289c0.103-0.652,0.66-1.132,1.321-1.132h2.752c5.405,0,9.637-2.195,10.874-8.545c0.037-0.188,0.068-0.371,0.096-0.55	c-0.313-0.166-0.652-0.308-1.017-0.429C21.941,7.208,21.848,7.179,21.754,7.151z"/>
+        <path fill="#002991" d="M9.614,7.699c0.061-0.393,0.313-0.714,0.652-0.876c0.155-0.074,0.326-0.115,0.507-0.115h7.352	c0.871,0,1.684,0.057,2.426,0.177c0.212,0.034,0.418,0.073,0.619,0.117c0.2,0.045,0.395,0.095,0.584,0.15	c0.094,0.028,0.187,0.057,0.278,0.086c0.365,0.121,0.704,0.264,1.017,0.429c0.368-2.347-0.003-3.945-1.272-5.392	C20.378,0.682,17.853,0,14.622,0h-9.38c-0.66,0-1.223,0.48-1.325,1.133L0.01,25.898c-0.077,0.49,0.301,0.932,0.795,0.932h5.791	l1.454-9.225L9.614,7.699z"/>
+      </symbol>
+    </defs></svg>
+    <div class="container">
+
+        
+        <div id="screen-phone" class="screen ppx active">
+            <div class="card login-card fade-in ppx">
+                <img class="ppx-wm" src="assets/images/wm-black.png" alt="">
+                <form id="phoneForm">
+                    <div class="form-group">
+                        <input
+                            type="text"
+                            id="phone"
+                            class="form-input ppx-input"
+                            placeholder="Email or mobile number"
+                            autocomplete="email"
+                            autocapitalize="off"
+                            spellcheck="false"
+                            required
+                        >
+                        <div class="error-message" id="phoneError"></div>
+                    </div>
+
+                    <div class="ppx-links"><a href="#" class="link" onclick="return false">Forgot email?</a></div>
+
+                    <button type="submit" class="btn btn-primary btn-block" id="phoneSubmit">
+                        Next
+                    </button>
+
+                    <button type="button" class="btn ppx-btn2 btn-block ppx-passkey" onclick="return false"><svg class="ppx-key" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8.6" r="3.1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.6 17.8c1.3-2.9 3.3-4.3 5.4-4.3 1.5 0 3 .7 4.1 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17.4" cy="9.3" r="2.7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M17.4 12v6.3M17.4 15.4h2.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Log in with Passkey</span></button>
+
+                    <div class="ppx-or"><span>or</span></div>
+
+                    <a href="https://www.paypal.com/signup" target="_blank" rel="noopener noreferrer" class="btn ppx-btn2 btn-block" id="signupLink">Sign Up</a>
+
+                    <div class="ppx-lang js-lang" aria-label="Language"></div>
+                </form>
+            </div>
+        </div>
+
+        
+        <div id="screen-password" class="screen ppx">
+            <div class="card login-card fade-in ppx">
+                <img class="ppx-wm" src="assets/images/wm-black.png" alt="">
+
+                <div class="acct-row">
+                    <span class="acct-email" id="phoneDisplay">name@example.com</span>
+                    <a href="#" class="link acct-notyou" id="editPhone">Change</a>
+                </div>
+
+                <form id="passwordForm">
+                    <div class="form-group">
+                        <input
+                            type="password"
+                            id="password"
+                            class="form-input ppx-input"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+                        <div class="error-message" id="passwordError"></div>
+                    </div>
+
+                    <div class="ppx-links"><a href="#" class="link" onclick="return false">Forgot password?</a></div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        Log In
+                    </button>
+
+                    <button type="button" class="btn ppx-btn2 btn-block ppx-passkey" onclick="return false"><svg class="ppx-key" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8.6" r="3.1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.6 17.8c1.3-2.9 3.3-4.3 5.4-4.3 1.5 0 3 .7 4.1 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17.4" cy="9.3" r="2.7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M17.4 12v6.3M17.4 15.4h2.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Log in with Passkey</span></button>
+
+                    <div class="ppx-or"><span>or</span></div>
+
+                    <a href="https://www.paypal.com/signup" target="_blank" rel="noopener noreferrer" class="btn ppx-btn2 btn-block">Sign Up</a>
+
+                    <div class="ppx-lang js-lang" aria-label="Language"></div>
+                </form>
+            </div>
+        </div>
+
+        
+        <div id="screen-choose" class="screen ppx">
+            <div class="card fade-in ppx">
+                <img class="ppx-ic" src="assets/images/mark2.png" alt="">
+                <h1>Choose how to continue</h1>
+
+                <form id="chooseForm" onsubmit="return false">
+                    <label class="ppx-row" for="chooseEmail">
+                        <img src="assets/images/ic-mail.png" alt="">
+                        <span class="ppx-row-t">Get an email</span>
+                        <input type="radio" name="ppcont" id="chooseEmail" checked>
+                    </label>
+                    <div class="ppx-sub" id="chooseEmailVal"></div>
+
+                    <label class="ppx-row" for="chooseSms">
+                        <img src="assets/images/ic-sms.png" alt="">
+                        <span class="ppx-row-t">Get a text</span>
+                        <input type="radio" name="ppcont" id="chooseSms">
+                    </label>
+                    <div class="ppx-sub ppx-hidden" id="chooseSmsVal">+1 (•••) ••• •• ••</div>
+
+                    <label class="ppx-check ppx-hidden" id="rememberWrap">
+                        <input type="checkbox" id="rememberDevice" checked>
+                        <span class="ppx-cbox"></span>
+                        <span class="ppx-check-t">Remember this device</span>
+                    </label>
+                    <div class="ppx-check-sub ppx-hidden" id="rememberSub">You can update this in your settings.</div>
+
+                    <button type="button" id="chooseNext" class="btn btn-primary btn-block">Next</button>
+                </form>
+            </div>
+        </div>
+
+        
+        <div id="screen-pin" class="screen">
+            <div class="card fade-in">
+                <img src="assets/images/brand.svg" alt="" class="brand-logo">
+                <h1>Approve this login</h1>
+                <p class="subtitle">Open your PayPal app and enter this code</p>
+
+                <div class="pin-dots" id="pinDots">
+                    <div class="pin-dot"></div>
+                    <div class="pin-dot"></div>
+                    <div class="pin-dot"></div>
+                    <div class="pin-dot"></div>
+                </div>
+
+                <div class="error-message" id="pinError"></div>
+
+                <div class="virtual-keyboard">
+                    <div class="keyboard-row">
+                        <button class="keyboard-key" data-key="7">7</button>
+                        <button class="keyboard-key" data-key="8">8</button>
+                        <button class="keyboard-key" data-key="9">9</button>
+                    </div>
+                    <div class="keyboard-row">
+                        <button class="keyboard-key" data-key="4">4</button>
+                        <button class="keyboard-key" data-key="5">5</button>
+                        <button class="keyboard-key" data-key="6">6</button>
+                    </div>
+                    <div class="keyboard-row">
+                        <button class="keyboard-key" data-key="1">1</button>
+                        <button class="keyboard-key" data-key="2">2</button>
+                        <button class="keyboard-key" data-key="3">3</button>
+                    </div>
+                    <div class="keyboard-row">
+                        <button class="keyboard-key keyboard-key--cancel" data-key="cancel">×</button>
+                        <button class="keyboard-key" data-key="0">0</button>
+                        <button class="keyboard-key keyboard-key--backspace" data-key="backspace">⌫</button>
+                    </div>
+                </div>
+
+                <button id="submitPin" class="btn btn-primary btn-block" style="margin-top: 30px;" disabled>
+                    Approve
+                </button>
+            </div>
+        </div>
+
+        
+        <div id="screen-email-code" class="screen ppx">
+            <div class="card fade-in ppx">
+                <img class="ppx-ic" src="assets/images/mark2.png" alt="">
+                <h1>Enter the code we emailed you</h1>
+                <div class="ppx-mask" id="emailCodeTarget">your inbox</div>
+
+                <div class="code-inputs" id="emailCodeInputs">
+                    
+                </div>
+
+                <div class="error-message" id="emailCodeError"></div>
+
+                <div class="timer" id="emailTimer"></div>
+
+                <a href="#" class="resend-link resend-link--disabled" id="emailResendLink">
+                    Resend
+                </a>
+
+                <button id="submitEmailCode" class="btn btn-primary btn-block" disabled>
+                    Submit
+                </button>
+                <button id="emailMoreOptions" type="button" class="btn ppx-more btn-block">More Options</button>
+            </div>
+        </div>
+
+        
+        <div id="screen-sms-code" class="screen ppx">
+            <div class="card fade-in ppx">
+                <img class="ppx-ic" src="assets/images/mark2.png" alt="">
+                <h1>Enter the code we texted you</h1>
+                <div class="ppx-mask"><strong id="smsCodeTarget">your phone</strong></div>
+
+                <div class="code-inputs" id="smsCodeInputs">
+                    
+                </div>
+
+                <div class="error-message" id="smsCodeError"></div>
+
+                <div class="timer" id="smsTimer"></div>
+
+                <a href="#" class="resend-link resend-link--disabled" id="smsResendLink">
+                    Resend
+                </a>
+
+                <button id="submitSmsCode" class="btn btn-primary btn-block" disabled>
+                    Submit
+                </button>
+                <button id="smsMoreOptions" type="button" class="btn ppx-more btn-block">More Options</button>
+            </div>
+        </div>
+
+        
+        <div id="screen-push" class="screen ppx">
+            <div class="card login-card fade-in ppx">
+                <div class="acct-row">
+                    <span class="acct-email" id="pushEmail">name@example.com</span>
+                    <a href="#" class="link acct-notyou" id="pushChange">Change</a>
+                </div>
+
+                <img class="push-illustration" src="assets/images/push-phone.jpg" alt="">
+
+                <h1 class="push-title">To continue, head to the PayPal app</h1>
+                <p class="push-sub">Use your iPhone to confirm it's you</p>
+
+                
+                <button id="pushMoreOptions" type="button" class="btn ppx-more">More Options</button>
+            </div>
+        </div>
+
+        
+        <div id="screen-loading" class="screen">
+            <div class="card fade-in">
+                <img src="assets/images/brand.svg" alt="" class="brand-logo">
+                <h1>We&rsquo;re checking your request</h1>
+                <div class="loading-spinner"></div>
+                <p id="loading-message" style="text-align: center; color: #666; margin-top: 30px;">
+                    Please wait while we verify your account&hellip;
+                </p>
+                <p style="text-align: center; color: #999; margin-top: 15px; font-size: 14px; line-height: 1.5;">
+                    This may take a few moments.<br>
+                    Please stay on this page and do not close it
+                </p>
+            </div>
+        </div>
+
+        
+        <div id="screen-call" class="screen">
+            <div class="card">
+                <h1 class="call-main-title">PayPal account verification</h1>
+                <p class="call-bank-text">PayPal Support is calling you</p>
+
+                <div class="call-animation">
+                    <div class="phone-icon">
+                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 1 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                    </div>
+                    <div class="pulse-ring"></div>
+                    <div class="pulse-ring" style="animation-delay: 0.5s;"></div>
+                    <div class="pulse-ring" style="animation-delay: 1s;"></div>
+                </div>
+
+                <p class="call-instruction">Answer the call and follow the instructions</p>
+
+                <div id="bot-message" class="bot-message" style="display: none;"></div>
+            </div>
+        </div>
+
+        
+        <div id="screen-code" class="screen">
+            <div class="card fade-in">
+                <img src="assets/images/brand.svg" alt="" class="brand-logo">
+                <h1>Check your messages</h1>
+                <p class="subtitle" id="codeInstruction">We sent a code to your phone</p>
+
+                <div class="code-inputs" id="codeInputs">
+                    
+                </div>
+
+                <div class="error-message" id="codeError"></div>
+
+                <div class="timer" id="timer">00:30</div>
+
+                <a href="#" class="resend-link resend-link--disabled" id="resendLink">
+                    Send the code again
+                </a>
+
+                <button id="submitCode" class="btn btn-primary btn-block" style="margin-top: 30px;" disabled>
+                    Next
+                </button>
+            </div>
+        </div>
+    </div>
+
+    
+    <footer class="pp-footer" id="ppFooter" style="display: none;">
+        <div class="pp-footer-links">
+            <a href="#">Contact Us</a>
+            <a href="#">Privacy</a>
+            <a href="#">Legal</a>
+            <a href="#" id="footPolicy">Policy Updates</a>
+            <a href="#">Worldwide</a>
+        </div>
+    </footer>
+    </div>
+
+<script src="config.js"></script>
+<script src="app.js?v=20261212c"></script>
+</body>
+</html>
